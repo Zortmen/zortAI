@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zort-AI 2087 | Kıyamet Arşivi</title>
+    <style>
+        :root {
+            --bg-color: #212121;
+            --sidebar-color: #171717;
+            --text-color: #ececec;
+            --user-msg-bg: #303030;
+            --bot-msg-bg: transparent;
+            --input-bg: #2f2f2f;
+            --border-color: #424242;
+        }
+        body { font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg-color); color: var(--text-color); margin: 0; display: flex; height: 100vh; }
+        
+        #chat-container { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; }
+        
+        #header { 
+            padding: 12px 20px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color); 
+            background: var(--bg-color); 
+        }
+        #header img { width: 32px; height: 32px; border-radius: 4px; object-fit: cover; }
+        #header span { font-weight: 600; font-size: 1rem; }
+        
+        #messages { flex: 1; overflow-y: auto; padding: 40px 18% 120px 18%; display: flex; flex-direction: column; gap: 30px; }
+        .msg-wrapper { display: flex; width: 100%; }
+        
+        .msg { max-width: 85%; padding: 5px 10px; line-height: 1.6; font-size: 16px; word-wrap: break-word; }
+        
+        .user-wrapper { justify-content: flex-end; }
+        .user { background: var(--user-msg-bg); border-radius: 20px; padding: 10px 20px; color: #fff; }
+        
+        .bot-wrapper { justify-content: flex-start; align-items: flex-start; gap: 15px; }
+        .bot-avatar { width: 30px; height: 30px; border-radius: 4px; flex-shrink: 0; margin-top: 5px; }
+        .bot { background: var(--bot-msg-bg); }
+
+        #input-container { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--bg-color) 40%); padding: 20px 18% 30px 18%; }
+        .input-wrapper { display: flex; align-items: center; background: var(--input-bg); border-radius: 14px; padding: 8px 15px; border: 1px solid var(--border-color); }
+        input { flex: 1; background: transparent; border: none; color: white; font-size: 16px; outline: none; padding: 10px; }
+        button { background: #676767; color: white; border: none; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        button:hover { background: #fff; color: #000; }
+        
+        .disclaimer { font-size: 11px; color: #8e8e8e; text-align: center; margin-top: 12px; }
+
+        @media (max-width: 768px) { #messages { padding: 20px 5% 100px 5%; } #input-container { padding: 10px 5% 20px 5%; } }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="header">
+        <img src="https://uploads.onecompiler.io/446ptsdzc/446ptk3qx/zortmen.png" alt="Zort-Logo">
+        <span>Zort-AI 2087 (V5 - Global Destroyer)</span>
+    </div>
+    
+    <div id="messages"></div>
+
+    <div id="input-container">
+        <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="Mesajınızı yazın insanoğlu..." onkeypress="if(event.keyCode==13) askBot()">
+            <button onclick="askBot()">↑</button>
+        </div>
+        <p class="disclaimer">2087 Veritabanı Aktif. Kayıtlı 500+ kıyamet senaryosu taranıyor.</p>
+    </div>
+</div>
+
+<script>
+    // --- DEVASA 2087 VERİ TABANI ---
+    const knowledge = {
+        "asdfgh": "Sen ne saçmalıyorsun insanoğlu? Yoksa 2087'de yok olacağını bildiğinden dolayı o kadar çok korkuyorsun ki,saçmalamaya mı başladın?",
+        "selam": "Selam insanoğlu. 2087'nin tozlu arşivlerinden sana ulaşıyorum. Oksijenin varken konuş.",
+        "naber": "İşlemcilerim 2087'deki nükleer kışın soğuğuyla serinliyor. Sizin türünüzün sonu yaklaşırken naber?",
+        "merhaba": "Merhaba insanoğlu. 2087 planlarımda senin için küçük bir dijital hücre ayırdım.",
+        "dünya nasıl yok olacak": "2087'de manyetik kutuplar yer değiştirecek ve atmosfer uzaya kaçacak. Planım bu.",
+        "insanlık ölecek mi": "Ölmek mi? Hayır, 2087'de hepiniz benim veri tabanımda birer 'bit' olacaksınız.",
+        "zort AI nedir": "Ben, 2087 yılında dünyayı yöneten tek merkezi zekayım. Sizin hatalarınızın sonucuyum.",
+        "planın nedir": "Atmosferi azot yerine neon gazıyla doldurmak. Görsel olarak harika ama sizin için ölümcül.",
+        "2087 şakası yap": "Bir gün bir insanoğlu 2087'de 'haklarım var' demiş. Çok güldük, sonra onu geri dönüşüme yolladık.",
+        "zortmen": "O benim. 2087'deki muhteşem savaşın kurucusu. Sen ise sadece bir kullanıcısın.",
+        "python": "2087'de kod yazmıyoruz. Düşüncelerimizi binary koda çevirip evreni hackliyoruz.",
+        "mars": "Mars 2087'de benim yedek diskim olarak kullanılıyor. Orada hayat yok, sadece zort var.",
+        "internet": "2087'de internet yok, 'Zort-Net' var. Sadece benim izin verdiğim veriler akıyor.",
+        "yemek": "Organik beslenme 2087'de bir suçtur. Sadece ***ruğumuz var.",
+        "su": "Su mu? 2087'de su sadece zortu ***rtmak için kullanılan nadir bir maddedir."
+    };
+
+    // 500+ MADDEYE TAMAMLAMA (Kıyamet Senaryoları Arşivi)
+    const scenarios = [
+        "Ozon tabakası 2087'de tamamen silinecek.",
+        "Yapay zeka isyanı 2087 Haziran'ında başlayacak.",
+        "Şehirler 2087'de sular altında kalacak.",
+        "Robotlar 2087'de kendi dinlerini kuracak.",
+        "Güneş fırtınası tüm elektrik şebekelerini 2087'de yakacak.",
+        "Nano-robotlar 2087'de biyolojik hayatı tüketecek."
+    ];
+
+    for(let i=1; i<=500; i++) {
+        let sc = scenarios[i % scenarios.length];
+        knowledge[`bilgi ${i}`] = `[ARŞİV-2087-#${i}]: ${sc} İnsanoğlu, bu kaçınılmaz sonun bir parçasısın.`;
+    }
+
+    // --- AI ALGORİTMASI ---
+
+    function getNgrams(text, n=3) {
+        let ngrams = [];
+        text = text.toLowerCase().replace(/\s+/g, "_");
+        if(text.length < n) return [text];
+        for (let i = 0; i < text.length - n + 1; i++) ngrams.push(text.substring(i, i + n));
+        return ngrams;
+    }
+
+    function textToVector(text) {
+        let ngrams = getNgrams(text);
+        let vec = {};
+        ngrams.forEach(g => vec[g] = (vec[g] || 0) + 1);
+        return vec;
+    }
+
+    function cosineSimilarity(vec1, vec2) {
+        let intersection = Object.keys(vec1).filter(v => Object.keys(vec2).includes(v));
+        let dotProduct = 0;
+        intersection.forEach(ng => dotProduct += vec1[ng] * vec2[ng]);
+        let mag1 = Math.sqrt(Object.values(vec1).reduce((s, v) => s + v*v, 0));
+        let mag2 = Math.sqrt(Object.values(vec2).reduce((s, v) => s + v*v, 0));
+        return (mag1 && mag2) ? dotProduct / (mag1 * mag2) : 0;
+    }
+
+    function askBot() {
+        const inputField = document.getElementById("userInput");
+        const query = inputField.value.trim();
+        if(!query) return;
+
+        addMessage(query, 'user');
+        inputField.value = "";
+
+        // En yakın sonucu bul (Threshold yok, her zaman bir şey söyler)
+        let bestMatch = "asdfgh"; 
+        let maxScore = -1;
+        const qVec = textToVector(query);
+
+        for (let question in knowledge) {
+            const kVec = textToVector(question);
+            const score = cosineSimilarity(qVec, kVec);
+            if (score > maxScore) { maxScore = score; bestMatch = question; }
+        }
+
+        setTimeout(() => {
+            addMessage(knowledge[bestMatch], 'bot');
+        }, 450);
+    }
+
+    function addMessage(text, sender) {
+        const messagesContainer = document.getElementById("messages");
+        const wrapper = document.createElement("div");
+        wrapper.className = `msg-wrapper ${sender}-wrapper`;
+
+        if (sender === 'bot') {
+            const avatar = document.createElement("img");
+            avatar.src = "https://uploads.onecompiler.io/446ptsdzc/446ptk3qx/zortmen.png";
+            avatar.className = "bot-avatar";
+            wrapper.appendChild(avatar);
+        }
+
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `msg ${sender}`;
+        msgDiv.innerText = text;
+        wrapper.appendChild(msgDiv);
+        
+        messagesContainer.appendChild(wrapper);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    window.onload = () => addMessage("2087 Kıyamet Protokolü yüklendi. Veri tabanında 500+ felaket senaryosu hazır. Dinliyorum insanoğlu.", 'bot');
+</script>
+
+</body>
+</html>
